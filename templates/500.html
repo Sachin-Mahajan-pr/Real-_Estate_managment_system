@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Real Estate Management System || 500 Server Error{% endblock %}
+
+{% block content %}
+<section id="page-title" style="margin-top:-3%" class="page-title bg-overlay bg-overlay-dark2">
+    <div class="bg-section">
+        <img src="{% static 'assets/images/page-titles/1.jpg' %}" alt="Background" />
+    </div>
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-6 col-md-offset-3">
+                <div class="title title-1 text-center">
+                    <div class="title--content">
+                        <div class="title--heading">
+                            <h1>500 Server Error</h1>
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="error-500" class="error-500 text-center">
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12">
+                <div class="error-content mt-50 mb-50">
+                    <h2>Oops! Internal Server Error...</h2>
+                    <p>We are sorry, but something went wrong on our end.</p>
+                    <a class="btn btn--primary mt-20" href="{% url 'index' %}">Go to Home Page</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

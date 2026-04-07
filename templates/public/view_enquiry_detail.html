@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Real Estate Management System || Enquiry Details{% endblock %}
+
+{% block content %}
+<section id="page-title" style="margin-top:-3%" class="page-title bg-overlay bg-overlay-dark2">
+    <div class="bg-section">
+        <img src="{% static 'images/page-titles/1.jpg' %}" alt="Background" />
+    </div>
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-6 col-md-offset-3">
+                <div class="title title-1 text-center">
+                    <div class="title--content">
+                        <div class="title--heading">
+                            <h1>Enquiry Details</h1>
+                        </div>
+                        <ol class="breadcrumb">
+                            <li><a href="{% url 'index' %}">Home</a></li>
+                            <li class="active">Enquiry Details</li>
+                        </ol>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="add-property" class="add-property">
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12">
+                <div class="form-box">
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-12 col-md-12">
+                            <h4 class="form--title">Enquiry Detail</h4>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12">
+                            <table border="1" class="table table-bordered mg-b-0">
+                                <tr>
+                                    <th>Full Name</th>
+                                    <td>{{ enquiry.full_name }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Property Title</th>
+                                    <td>{{ prop.property_title }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Email</th>
+                                    <td>{{ enquiry.email }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Mobile Number</th>
+                                    <td>{{ enquiry.mobile_number }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Message</th>
+                                    <td>{{ enquiry.message }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Enquiry Date</th>
+                                    <td>{{ enquiry.enquiry_date }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Status</th>
+                                    <td>
+                                        {% if not enquiry.status %}
+                                            Unanswered Enquiry
+                                        {% else %}
+                                            {{ enquiry.status }}
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <table class="table mb-0" border="1">
+                        {% if not enquiry.status and is_owner %}
+                        <form class="mb-0" method="post" name="submit">
+                            {% csrf_token %}
+                            <tr>
+                                <th>Remark :</th>
+                                <td>
+                                    <textarea name="remark" placeholder="" rows="12" cols="14" class="form-control" required></textarea>
+                                </td>
+                            </tr>
+                            <input type="hidden" name="status" value="Answer">
+                            <tr align="center">
+                                <td colspan="2">
+                                    <button type="submit" name="submit" class="btn btn--primary">Update</button>
+                                </td>
+                            </tr>
+                        </form>
+                        {% else %}
+                        <tr>
+                            <td colspan="2" style="text-align: center; color:blue"><strong>Broker / Owner Remark</strong></td>
+                        </tr>
+                        <tr>
+                            <th>Remark</th>
+                            <td>
+                                {% if not enquiry.remark %}
+                                    Not Updated yet
+                                {% else %}
+                                    {{ enquiry.remark }}
+                                {% endif %}
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Remark Date</th>
+                            <td>
+                                {% if not enquiry.remark_date %}
+                                    Not Updated yet
+                                {% else %}
+                                    {{ enquiry.remark_date }}
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endif %}
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="cta" class="cta cta-1 text-center bg-overlay bg-overlay-dark pt-90">
+    <div class="bg-section"><img src="{% static 'images/cta/bg-1.jpg' %}" alt="Background"></div>
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-6 col-md-offset-3">
+                <h3>Join our professional team & agents to start selling your house</h3>
+                <a href="{% url 'contact' %}" class="btn btn--primary">Contact</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

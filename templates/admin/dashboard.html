@@ -1,0 +1,107 @@
+{% extends 'admin/base.html' %}
+{% load static %}
+
+{% block title %}REMS || Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+        <div class="page-header">
+            <h3 class="mb-2">Dashboard</h3>
+            <div class="page-breadcrumb">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'admin_dashboard' %}" class="breadcrumb-link">Dashboard</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Admin Dashboard</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-xl-3 col-lg-6 col-md-6 col-sm-12 col-12">
+        <div class="card">
+            <h5 class="card-header">Total Properties</h5>
+            <div class="card-body">
+                <div class="metric-value d-inline-block">
+                    <h1 class="mb-1">{{ total_properties }}</h1>
+                </div>
+            </div>
+            <div class="card-footer text-center bg-white">
+                <a href="{% url 'listed_properties' %}" class="card-link">View Details</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-lg-6 col-md-6 col-sm-12 col-12">
+        <div class="card">
+            <h5 class="card-header">Total Brokers/Owners</h5>
+            <div class="card-body">
+                <div class="metric-value d-inline-block">
+                    <h1 class="mb-1">{{ total_users }}</h1>
+                </div>
+            </div>
+            <div class="card-footer text-center bg-white">
+                <a href="{% url 'manage_agents' %}" class="card-link" style="font-size: 12px;">Agents</a> |
+                <a href="{% url 'manage_owners' %}" class="card-link" style="font-size: 12px;">Owners</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-lg-6 col-md-6 col-sm-12 col-12">
+        <div class="card">
+            <h5 class="card-header">Registered Users</h5>
+            <div class="card-body">
+                <div class="metric-value d-inline-block">
+                    <h1 class="mb-1">{{ total_registered_users }}</h1>
+                </div>
+            </div>
+            <div class="card-footer text-center bg-white">
+                <a href="{% url 'manage_users' %}" class="card-link">View Details</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-lg-6 col-md-6 col-sm-12 col-12">
+        <div class="card">
+            <h5 class="card-header">Total Enquiries</h5>
+            <div class="card-body">
+                <div class="metric-value d-inline-block">
+                    <h1 class="mb-1">{{ total_enquiries }}</h1>
+                </div>
+            </div>
+            <div class="card-footer text-center bg-white">
+                <a href="{% url 'manage_enquiries' status_type='new' %}" class="card-link">View Details</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-xl-3 col-lg-6 col-md-6 col-sm-12 col-12">
+        <div class="card">
+            <h5 class="card-header">Unread Enquiries</h5>
+            <div class="card-body">
+                <div class="metric-value d-inline-block">
+                    <h1 class="mb-1">{{ total_unread_enquiries }}</h1>
+                </div>
+            </div>
+            <div class="card-footer text-center bg-white">
+                <a href="{% url 'manage_enquiries' status_type='new' %}" class="card-link">View Details</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-lg-6 col-md-6 col-sm-12 col-12">
+        <div class="card">
+            <h5 class="card-header">Read Enquiries</h5>
+            <div class="card-body">
+                <div class="metric-value d-inline-block">
+                    <h1 class="mb-1">{{ total_read_enquiries }}</h1>
+                </div>
+            </div>
+            <div class="card-footer text-center bg-white">
+                <a href="{% url 'manage_enquiries' status_type='answered' %}" class="card-link">View Details</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

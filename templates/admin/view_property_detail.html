@@ -1,0 +1,147 @@
+{% extends 'admin/base.html' %}
+{% load static %}
+
+{% block title %}REMS || View Property Details{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+        <div class="page-header">
+            <h2 class="pageheader-title">View Details</h2>
+            <div class="page-breadcrumb">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'admin_dashboard' %}" class="breadcrumb-link">Dashboard</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">View Details</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+        <div class="card">
+            <h5 class="card-header">View Details</h5>
+            <div class="card-body">
+                <h4 style="color: blue">Owner Information</h4>
+                <table class="table table-bordered mb-4">
+                    <tr>
+                        <th width="200">Full Name</th>
+                        <td>{{ property.user.full_name }}</td>
+                    </tr>
+                    <tr>
+                        <th>Mobile Number</th>
+                        <td>{{ property.user.mobile_number }}</td>
+                    </tr>
+                    <tr>
+                        <th>Email</th>
+                        <td>{{ property.user.email }}</td>
+                    </tr>
+                </table>
+
+                <h4 style="color: blue">Property Details</h4>
+                <table class="table table-bordered mb-4">
+                    <tr>
+                        <th width="200">Property ID</th>
+                        <td>{{ property.property_id }}</td>
+                    </tr>
+                    <tr>
+                        <th>Property Title</th>
+                        <td>{{ property.property_title }}</td>
+                    </tr>
+                    <tr>
+                        <th>Description</th>
+                        <td>{{ property.property_description }}</td>
+                    </tr>
+                    <tr>
+                        <th>Type</th>
+                        <td>{{ property.type }}</td>
+                    </tr>
+                    <tr>
+                        <th>Status</th>
+                        <td>{{ property.status }}</td>
+                    </tr>
+                    <tr>
+                        <th>Area / Size</th>
+                        <td>{{ property.area }} / {{ property.size }} sq. ft.</td>
+                    </tr>
+                    <tr>
+                        <th>Bedrooms / Bathrooms</th>
+                        <td>{{ property.bedrooms }} Bed / {{ property.bathrooms }} Bath</td>
+                    </tr>
+                    <tr>
+                        <th>Rent/Sale Price</th>
+                        <td>{{ property.rent_or_sale_price }} ({{ property.before_price_label }} {{ property.after_price_label }})</td>
+                    </tr>
+                </table>
+
+                <h4 style="color: blue">Property Features</h4>
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <label><input type="checkbox" {% if property.center_cooling %}checked{% endif %} disabled> Center Cooling</label><br>
+                        <label><input type="checkbox" {% if property.balcony %}checked{% endif %} disabled> Balcony</label><br>
+                        <label><input type="checkbox" {% if property.pet_friendly %}checked{% endif %} disabled> Pet Friendly</label>
+                    </div>
+                    <div class="col-md-3">
+                        <label><input type="checkbox" {% if property.barbeque %}checked{% endif %} disabled> Barbeque</label><br>
+                        <label><input type="checkbox" {% if property.fire_alarm %}checked{% endif %} disabled> Fire Alarm</label><br>
+                        <label><input type="checkbox" {% if property.modern_kitchen %}checked{% endif %} disabled> Modern Kitchen</label>
+                    </div>
+                    <div class="col-md-3">
+                        <label><input type="checkbox" {% if property.storage %}checked{% endif %} disabled> Storage</label><br>
+                        <label><input type="checkbox" {% if property.dryer %}checked{% endif %} disabled> Dryer</label><br>
+                        <label><input type="checkbox" {% if property.heating %}checked{% endif %} disabled> Heating</label>
+                    </div>
+                    <div class="col-md-3">
+                        <label><input type="checkbox" {% if property.pool %}checked{% endif %} disabled> Pool</label><br>
+                        <label><input type="checkbox" {% if property.gym %}checked{% endif %} disabled> Gym</label><br>
+                        <label><input type="checkbox" {% if property.elevator %}checked{% endif %} disabled> Elevator</label>
+                    </div>
+                </div>
+
+                <h4 style="color: blue">Property Images</h4>
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        <p>Featured Image</p>
+                        <img src="{{ MEDIA_URL }}propertyimages/{{ property.featured_image }}" class="img-fluid border" style="max-height: 200px;">
+                    </div>
+                    {% if property.gallery_image1 %}
+                    <div class="col-md-4">
+                        <p>Gallery Image 1</p>
+                        <img src="{{ MEDIA_URL }}propertyimages/{{ property.gallery_image1 }}" class="img-fluid border" style="max-height: 200px;">
+                    </div>
+                    {% endif %}
+                    {% if property.gallery_image2 %}
+                    <div class="col-md-4">
+                        <p>Gallery Image 2</p>
+                        <img src="{{ MEDIA_URL }}propertyimages/{{ property.gallery_image2 }}" class="img-fluid border" style="max-height: 200px;">
+                    </div>
+                    {% endif %}
+                </div>
+
+                <h4 style="color: blue">Property Address</h4>
+                <table class="table table-bordered">
+                    <tr>
+                        <th width="200">Address</th>
+                        <td>{{ property.address }}</td>
+                    </tr>
+                    <tr>
+                        <th>Country / State / City</th>
+                        <td>{{ property.country }} / {{ property.state }} / {{ property.city }}</td>
+                    </tr>
+                    <tr>
+                        <th>Zip Code</th>
+                        <td>{{ property.zip_code }}</td>
+                    </tr>
+                    <tr>
+                        <th>Neighborhood</th>
+                        <td>{{ property.neighborhood }}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

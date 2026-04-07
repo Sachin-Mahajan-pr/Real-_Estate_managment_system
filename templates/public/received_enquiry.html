@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Real Estate Management System || {{ title }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
+{% endblock %}
+
+{% block content %}
+<section id="page-title" style="margin-top:-3%" class="page-title bg-overlay bg-overlay-dark2">
+    <div class="bg-section">
+        <img src="{% static 'images/page-titles/1.jpg' %}" alt="Background" />
+    </div>
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-6 col-md-offset-3">
+                <div class="title title-1 text-center">
+                    <div class="title--content">
+                        <div class="title--heading">
+                            <h1>{{ title }}</h1>
+                        </div>
+                        <ol class="breadcrumb">
+                            <li><a href="{% url 'index' %}">Home</a></li>
+                            <li class="active">{{ title }}</li>
+                        </ol>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="add-property" class="add-property">
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12">
+                <div class="form-box">
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-12 col-md-12">
+                            <h4 class="form--title">Total {{ title }}</h4>
+                            <table id="dtBasicExample" class="table">
+                                <thead>
+                                    <tr>
+                                        <th>S.NO</th>
+                                        <th>Enquiry Number</th>
+                                        <th>Full Name</th>
+                                        <th>Mobile Number</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for enquiry in enquiries %}
+                                    <tr>
+                                        <td>{{ forloop.counter }}</td>
+                                        <td>{{ enquiry.enquiry_number }}</td>
+                                        <td>{{ enquiry.full_name }}</td>
+                                        <td>{{ enquiry.mobile_number }}</td>
+                                        <td>
+                                            <a href="{% url 'view_enquiry_detail' enquiry.id %}">View</a> |
+                                            <a href="?del=delete&id={{ enquiry.id }}" onclick="return confirm('Are you sure you want to delete?')" style="color:red">Delete</a>
+                                        </td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="5" class="text-center">No enquiries found.</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="cta" class="cta cta-1 text-center bg-overlay bg-overlay-dark pt-90">
+    <div class="bg-section"><img src="{% static 'images/cta/bg-1.jpg' %}" alt="Background"></div>
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-6 col-md-offset-3">
+                <h3>Join our professional team & agents to start selling your house</h3>
+                <a href="{% url 'contact' %}" class="btn btn--primary">Contact</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+<script>
+    $(document).ready(function() {
+        $('#dtBasicExample').DataTable();
+    });
+</script>
+{% endblock %}

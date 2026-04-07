@@ -1,0 +1,93 @@
+{% extends 'admin/base.html' %}
+{% load static %}
+
+{% block title %}REMS || Add City{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+        <div class="page-header">
+            <h2 class="pageheader-title">Add City</h2>
+            <div class="page-breadcrumb">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'admin_dashboard' %}" class="breadcrumb-link">Dashboard</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Add City</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+        <div class="card">
+            <h5 class="card-header">Add City</h5>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    {% if messages %}
+                    <div style="font-size:16px; color:red" align="center" class="mb-3">
+                        {% for message in messages %}
+                        <p>{{ message }}</p>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    <div class="form-group row">
+                        <label class="col-12 col-sm-3 col-form-label text-sm-right">Country</label>
+                        <div class="col-12 col-sm-8 col-lg-6">
+                            <select name="country" id="country" class="form-control" required="true">
+                                <option value="">Select Country</option>
+                                {% for country in countries %}
+                                <option value="{{ country.id }}">{{ country.country_name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-12 col-sm-3 col-form-label text-sm-right">State</label>
+                        <div class="col-12 col-sm-8 col-lg-6">
+                            <select name="state" id="state" class="form-control" required="true">
+                                <option value="">Select State</option>
+                                {% for state in states %}
+                                <option value="{{ state.id }}" data-country="{{ state.country.id }}">{{ state.state_name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-12 col-sm-3 col-form-label text-sm-right">City Name</label>
+                        <div class="col-12 col-sm-8 col-lg-6">
+                            <input type="text" name="cityname" id="cityname" required="true" placeholder="City Name" class="form-control">
+                        </div>
+                    </div>
+                    <div class="form-group row text-right">
+                        <div class="col col-sm-10 col-lg-9 offset-sm-1 offset-lg-0">
+                            <p style="text-align: center;"> <button type="submit" class="btn btn-space btn-primary">Submit</button></p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.getElementById('country').addEventListener('change', function() {
+        var countryId = this.value;
+        var stateSelect = document.getElementById('state');
+        var options = stateSelect.options;
+        for (var i = 1; i < options.length; i++) {
+            var option = options[i];
+            if (option.getAttribute('data-country') == countryId || countryId == "") {
+                option.style.display = "";
+            } else {
+                option.style.display = "none";
+            }
+        }
+    });
+</script>
+{% endblock %}

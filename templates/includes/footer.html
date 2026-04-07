@@ -1,0 +1,74 @@
+{% load static %}
+<footer id="footer" class="footer footer-1 bg-white">
+    <!-- Widget Section -->
+    <div class="footer-widget">
+        <div class="container">
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-3 widget--about">
+                    <div class="widget--content">
+                        <!-- In Django, we'll pass contact_page from context processor or view -->
+                        {% if contact_page %}
+                        <div class="footer--logo">
+                            <img src="{% static 'assets/images/logo/logo-dark3.png' %}" alt="logo">
+                        </div>
+                        <p>{{ contact_page.page_description|safe }}</p>
+                        <div class="footer--contact">
+                            <ul class="list-unstyled mb-0">
+                                <li>+{{ contact_page.mobile_number }}</li>
+                                <li> <p>{{ contact_page.email }}</p></li>
+                            </ul>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                <!-- .col-md-3 end -->
+                <div class="col-xs-12 col-sm-3 col-md-2 col-md-offset-1 widget--links">
+                    <div class="widget--title">
+                        <h5>Company</h5>
+                    </div>
+                    <div class="widget--content">
+                        <ul class="list-unstyled mb-0">
+                            <li><a href="{% url 'about' %}">About us</a></li>
+                            <li><a href="{% url 'contact' %}">Contact us</a></li>
+                            <li><a href="{% url 'properties_grid' %}">Properties</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- .col-md-2 end -->
+                <div class="col-xs-12 col-sm-3 col-md-2 widget--links">
+                    <div class="widget--title">
+                        <h5>More Links</h5>
+                    </div>
+                    <div class="widget--content">
+                        <ul class="list-unstyled mb-0">
+                            <li><a href="{% url 'admin_login' %}">Admin</a></li>
+                            <li><a href="{% url 'index' %}">Home</a></li>
+                            <li><a href="{% url 'calculator' %}">Calculator</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- .col-md-2 end -->
+                <div class="col-xs-12 col-sm-12 col-md-4 widget--newsletter">
+                    <img src="{% static 'assets/images/about/download.jpg' %}" width="500" height="300" alt="logo">
+                </div>
+                <!-- .col-md-4 end -->
+            </div>
+        </div>
+        <!-- .container end -->
+    </div>
+    <!-- .footer-widget end -->
+
+    <!-- Copyrights -->
+    <div class="footer--copyright text-center">
+        <div class="container">
+            <div class="row footer--bar">
+                <div class="col-xs-12 col-sm-12 col-md-12">
+                    <span> Real Estate Management System.</span>
+                </div>
+            </div>
+            <!-- .row end -->
+        </div>
+        <!-- .container end -->
+    </div>
+    <!-- .footer-copyright end -->
+</footer>

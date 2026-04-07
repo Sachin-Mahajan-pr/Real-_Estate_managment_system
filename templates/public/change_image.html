@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Real Estate Management System || Update Image{% endblock %}
+
+{% block content %}
+<!-- Page Title #1 -->
+<section id="page-title" style="margin-top:-3%" class="page-title bg-overlay bg-overlay-dark2">
+    <div class="bg-section">
+        <img src="{% static 'assets/images/page-titles/1.jpg' %}" alt="Background" />
+    </div>
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-6 col-md-offset-3">
+                <div class="title title-1 text-center">
+                    <div class="title--content">
+                        <div class="title--heading">
+                            <h1>Update {{ display_name }}</h1>
+                        </div>
+                        <ol class="breadcrumb">
+                            <li><a href="{% url 'index' %}">Home</a></li>
+                            <li class="active">Update Image</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Update Image Section -->
+<section id="add-property" class="add-property">
+    <div class="container">
+        <div class="row">
+            {% include 'includes/sidebar.html' %}
+            <div class="col-xs-12 col-sm-8 col-md-8">
+                <form class="mb-0" method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    {% if messages %}
+                    <div style="font-size:16px; color:red" align="center" class="mb-3">
+                        {% for message in messages %}
+                        <p>{{ message }}</p>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    
+                    <div class="form-box">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-12 col-md-12">
+                                <h4 class="form--title">Property Title: {{ property.property_title }}</h4>
+                            </div>
+                            
+                            <div class="col-xs-12 col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label>{{ display_name }} (Current)</label>
+                                    {% if current_img %}
+                                    <img src="/media/propertyimages/{{ current_img }}" width="200" height="150" class="img-responsive">
+                                    {% else %}
+                                    <p>No image uploaded</p>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="col-xs-12 col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label>New {{ display_name }}</label>
+                                    <input type="file" class="form-control" name="new_image" required="true">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <input type="submit" value="Update Image" name="submit" class="btn btn--primary">
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

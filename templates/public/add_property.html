@@ -1,0 +1,411 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Real Estate Management System || Add Property{% endblock %}
+
+{% block content %}
+<!-- Page Title #1 -->
+<section id="page-title" style="margin-top:-3%" class="page-title bg-overlay bg-overlay-dark2">
+    <div class="bg-section">
+        <img src="{% static 'assets/images/page-titles/1.jpg' %}" alt="Background" />
+    </div>
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-6 col-md-offset-3">
+                <div class="title title-1 text-center">
+                    <div class="title--content">
+                        <div class="title--heading">
+                            <h1>Add Property</h1>
+                        </div>
+                        <ol class="breadcrumb">
+                            <li><a href="{% url 'index' %}">Home</a></li>
+                            <li class="active">Add Property</li>
+                        </ol>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <!-- .title end -->
+            </div>
+            <!-- .col-md-12 end -->
+        </div>
+        <!-- .row end -->
+    </div>
+</section>
+<!-- #page-title end -->
+
+<!-- #Add Property -->
+<section id="add-property" class="add-property">
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12">
+                <form class="mb-0" method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="form-box">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-12 col-md-12">
+                                <h4 class="form--title">Property Description</h4>
+                            </div>
+                            <!-- .col-md-12 end -->
+                            <div class="col-xs-12 col-sm-12 col-md-12">
+                                <div class="form-group">
+                                    <label for="property-title">Property Title*</label>
+                                    <input type="text" class="form-control" name="propertytitle" id="propertytitle" required>
+                                </div>
+                            </div>
+                            <!-- .col-md-12 end -->
+                            <div class="col-xs-12 col-sm-12 col-md-12">
+                                <div class="form-group">
+                                    <label for="property-description">Property Description*</label>
+                                    <textarea class="form-control" name="propertydescription" id="propertydescription" rows="2" required></textarea>
+                                </div>
+                            </div>
+                            <!-- .col-md-12 end -->
+                            <div class="col-xs-12 col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label for="select-type">Type</label>
+                                    <div class="select--box">
+                                        <i class="fa fa-angle-down"></i>
+                                        <select id="selecttype" name="selecttype" required="true">
+                                            <option value="">Select Property Type</option>
+                                            {% for type in property_types %}
+                                            <option value="{{ type.property_type }}">{{ type.property_type }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- .col-md-4 end -->
+                            <div class="col-xs-12 col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label for="select-status">Status</label>
+                                    <div class="select--box">
+                                        <i class="fa fa-angle-down"></i>
+                                        <select id="status" name="status">
+                                            <option>Sale</option>
+                                            <option>Rent</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- .col-md-4 end -->
+                            <div class="col-xs-12 col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label for="location">Location</label>
+                                    <input type="text" class="form-control" name="location" id="location">
+                                </div>
+                            </div>
+                            <!-- .col-md-4 end -->
+                            <div class="col-xs-12 col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label for="Bedrooms">Bedrooms</label>
+                                    <input type="text" class="form-control" name="bedrooms" id="bedrooms">
+                                </div>
+                            </div>
+                            <!-- .col-md-4 end -->
+                            <div class="col-xs-12 col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label for="Bathrooms">Bathrooms</label>
+                                    <input type="text" class="form-control" name="bathrooms" id="bathrooms">
+                                </div>
+                            </div>
+                            <!-- .col-md-4 end -->
+                            <div class="col-xs-12 col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label for="Floors">Floors</label>
+                                    <input type="text" class="form-control" name="floors" id="floors">
+                                </div>
+                            </div>
+                            <!-- .col-md-4 end -->
+                            <div class="col-xs-12 col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label for="Garages">Garages</label>
+                                    <input type="text" class="form-control" name="garages" id="garages">
+                                </div>
+                            </div>
+                            <!-- .col-md-4 end -->
+                            <div class="col-xs-12 col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label for="Area">Area</label>
+                                    <input type="text" class="form-control" name="area" id="area" placeholder="sq ft">
+                                </div>
+                            </div>
+                            <!-- .col-md-4 end -->
+                            <div class="col-xs-12 col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label for="Size">Size</label>
+                                    <input type="text" class="form-control" name="size" id="size" placeholder="sq ft">
+                                </div>
+                            </div>
+                            <!-- .col-md-4 end -->
+                            <div class="col-xs-12 col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label for="Sale-Rent-Price">Sale or Rent Price*</label>
+                                    <input type="text" class="form-control" name="salerentprice" id="salerentprice" required>
+                                </div>
+                            </div>
+                            <!-- .col-md-4 end -->
+                            <div class="col-xs-12 col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label for="Before-Price-Label">Before Price Label</label>
+                                    <input type="text" class="form-control" name="beforepricelabel" id="beforepricelabel" placeholder="ex: start from">
+                                </div>
+                            </div>
+                            <!-- .col-md-4 end -->
+                            <div class="col-xs-12 col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label for="After-Price-Label">After Price Label</label>
+                                    <input type="text" class="form-control" name="afterpricelabel" id="afterpricelabel" placeholder="ex: monthly">
+                                </div>
+                            </div>
+                        </div>
+                        <!-- .row end -->
+                    </div>
+                    
+                    <!-- .form-box end -->
+                    <div class="form-box">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-12 col-md-12">
+                                <h4 class="form--title">Property Features</h4>
+                            </div>
+                            <!-- checkboxes -->
+                            {% for feature_name, label in "centercolling:Center Cooling,balcony:Balcony,petfrndly:Pet Friendly,barbeque:Barbeque,firealarm:Fire Alarm,modkitchen:Modern Kitchen,storage:Storage,dryer:Dryer,heating:Heating,pool:Pool,laundry:Laundry,sauna:Sauna,gym:Gym,elevator:Elevator,dishwasher:Dish Washer,eexit:Emergency Exit"|slice:":" %}
+                            {% endfor %}
+
+                            <!-- hardcoding checkboxes based on php file correctly -->
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="input-checkbox">
+                                    <label class="label-checkbox"><span>Center Cooling</span><input type="checkbox" name="centercolling" id="centercolling" value="1"><span class="check-indicator"></span></label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="input-checkbox">
+                                    <label class="label-checkbox"><span>Balcony</span><input type="checkbox" name="balcony" id="balcony" value="1"><span class="check-indicator"></span></label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="input-checkbox">
+                                    <label class="label-checkbox"><span>Pet Friendly</span><input type="checkbox" name="petfrndly" id="petfrndly" value="1"><span class="check-indicator"></span></label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="input-checkbox">
+                                    <label class="label-checkbox"><span>Barbeque</span><input type="checkbox" name="barbeque" id="barbeque" value="1"><span class="check-indicator"></span></label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="input-checkbox">
+                                    <label class="label-checkbox"><span>Fire Alarm</span><input type="checkbox" name="firealarm" id="firealarm" value="1"><span class="check-indicator"></span></label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="input-checkbox">
+                                    <label class="label-checkbox"><span>Modern Kitchen</span><input type="checkbox" name="modkitchen" id="modkitchen" value="1"><span class="check-indicator"></span></label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="input-checkbox">
+                                    <label class="label-checkbox"><span>Storage</span><input type="checkbox" name="storage" id="storage" value="1"><span class="check-indicator"></span></label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="input-checkbox">
+                                    <label class="label-checkbox"><span>Dryer</span><input type="checkbox" name="dryer" id="dryer" value="1"><span class="check-indicator"></span></label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="input-checkbox">
+                                    <label class="label-checkbox"><span>Heating</span><input type="checkbox" name="heating" id="heating" value="1"><span class="check-indicator"></span></label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="input-checkbox">
+                                    <label class="label-checkbox"><span>Pool</span><input type="checkbox" name="pool" id="pool" value="1"><span class="check-indicator"></span></label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="input-checkbox">
+                                    <label class="label-checkbox"><span>Laundry</span><input type="checkbox" name="laundry" id="laundry" value="1"><span class="check-indicator"></span></label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="input-checkbox">
+                                    <label class="label-checkbox"><span>Sauna</span><input type="checkbox" name="sauna" id="sauna" value="1"><span class="check-indicator"></span></label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="input-checkbox">
+                                    <label class="label-checkbox"><span>Gym</span><input type="checkbox" name="gym" id="gym" value="1"><span class="check-indicator"></span></label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="input-checkbox">
+                                    <label class="label-checkbox"><span>Elevator</span><input type="checkbox" name="elevator" id="elevator" value="1"><span class="check-indicator"></span></label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="input-checkbox">
+                                    <label class="label-checkbox"><span>Dish Washer</span><input type="checkbox" name="dishwasher" id="dishwasher" value="1"><span class="check-indicator"></span></label>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <div class="input-checkbox">
+                                    <label class="label-checkbox"><span>Emergency Exit</span><input type="checkbox" name="eexit" id="eexit" value="1"><span class="check-indicator"></span></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- property gallery -->
+                    <div class="form-box">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-12 col-md-12">
+                                <h4 class="form--title">Property Gallery</h4>
+                            </div>
+                            <div class="col-xs-4 col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label for="address">Featured Image</label>
+                                    <input type="file" class="form-control" name="featuredimage" required>
+                                </div>
+                            </div>
+                            <div class="col-xs-4 col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label for="address">Gallery Image1</label>
+                                    <input type="file" class="form-control" name="galleryimage1" required>
+                                </div>
+                            </div>
+                            <div class="col-xs-4 col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label for="address">Gallery Image2</label>
+                                    <input type="file" class="form-control" name="galleryimage2" required>
+                                </div>
+                            </div>
+                            <div class="col-xs-4 col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label for="address">Gallery Image3</label>
+                                    <input type="file" class="form-control" name="galleryimage3" required>
+                                </div>
+                            </div>
+                            <div class="col-xs-4 col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label for="address">Gallery Image4</label>
+                                    <input type="file" class="form-control" name="galleryimage4" required>
+                                </div>
+                            </div>
+                            <div class="col-xs-4 col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label for="address">Gallery Image5</label>
+                                    <input type="file" class="form-control" name="galleryimage5" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- property location -->
+                    <div class="form-box">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-12 col-md-12">
+                                <h4 class="form--title">Property Location</h4>
+                            </div>
+                            <div class="col-xs-12 col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label for="address">Address*</label>
+                                    <input type="text" class="form-control" name="address" id="address" placeholder="Enter your property address" required>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label for="select-country">Country</label>
+                                    <div class="select--box">
+                                        <i class="fa fa-angle-down"></i>
+                                        <select name="country" id="country" required="true" onchange="getstate(this.value)" class="form-control">
+                                            <option value="">Select Country</option>
+                                            {% for c in countries %}
+                                            <option value="{{ c.id }}">{{ c.country_name }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label for="state">State</label>
+                                    <div class="select--box">
+                                        <i class="fa fa-angle-down"></i>
+                                        <select class="form-control" name="state" id="state" onchange="getcity(this.value)">
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label for="city">City</label>
+                                    <div class="select--box">
+                                        <i class="fa fa-angle-down"></i>
+                                        <select class="form-control" name="city" id="city">
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label for="Zip/Postal-code">Zip/Postal Code</label>
+                                    <input type="text" class="form-control" name="zipcode" id="zipcode">
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label for="neighborhood">Neighborhood</label>
+                                    <input type="text" class="form-control" name="neighborhood" id="neighborhood">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <input type="submit" value="Submit" name="submit" class="btn btn--primary">
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- scripts for handling country/state/city -->
+<script src="{% static 'assets/js/jquery-2.2.4.min.js' %}"></script>
+<script>
+    function getstate(val) {
+        if (!val) {
+            $("#state").html('<option value="">Select State</option>');
+            $("#city").html('<option value="">Select City</option>');
+            return;
+        }
+        $.ajax({
+            type: "GET",
+            url: "/api/states/" + val + "/",
+            success: function(data){
+                var options = '<option value="">Select State</option>';
+                for (var i = 0; i < data.length; i++) {
+                    options += '<option value="' + data[i].id + '">' + data[i].state_name + '</option>';
+                }
+                $("#state").html(options);
+            }
+        });
+    }
+
+    function getcity(val) {
+        if (!val) {
+            $("#city").html('<option value="">Select City</option>');
+            return;
+        }
+        $.ajax({
+            type: "GET",
+            url: "/api/cities/" + val + "/",
+            success: function(data){
+                var options = '<option value="">Select City</option>';
+                for (var i = 0; i < data.length; i++) {
+                    options += '<option value="' + data[i].id + '">' + data[i].city_name + '</option>';
+                }
+                $("#city").html(options);
+            }
+        });
+    }
+</script>
+{% endblock %}

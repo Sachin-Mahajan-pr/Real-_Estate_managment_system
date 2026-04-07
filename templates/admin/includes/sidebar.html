@@ -1,0 +1,87 @@
+{% load static %}
+<div class="nav-left-sidebar sidebar-dark" style="overflow-y: auto; height:100vh; position: fixed; top: 60px;">
+    <div class="menu-list">
+        <nav class="navbar navbar-expand-lg navbar-light">
+            <a class="d-xl-none d-lg-none" href="{% url 'admin_dashboard' %}">Dashboard</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav flex-column">
+                    <li class="nav-divider">Menu</li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'admin_dashboard' %}"><i class="fa fa-fw fa-user-circle"></i>Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-toggle="collapse" aria-expanded="false" data-target="#submenu-2" aria-controls="submenu-2"><i class="fa fa-fw fa-rocket"></i>Property Type</a>
+                        <div id="submenu-2" class="collapse submenu">
+                            <ul class="nav flex-column">
+                                <li class="nav-item"><a class="nav-link" href="{% url 'add_property_type' %}">Add Property Type</a></li>
+                                <li class="nav-item"><a class="nav-link" href="{% url 'manage_property_type' %}">Manage Property Type</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-toggle="collapse" aria-expanded="false" data-target="#submenu-3" aria-controls="submenu-3"><i class="fas fa-fw fa-chart-pie"></i>Country</a>
+                        <div id="submenu-3" class="collapse submenu">
+                            <ul class="nav flex-column">
+                                <li class="nav-item"><a class="nav-link" href="{% url 'add_country' %}">Add Country</a></li>
+                                <li class="nav-item"><a class="nav-link" href="{% url 'manage_country' %}">Manage Country</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-toggle="collapse" aria-expanded="false" data-target="#submenu-4" aria-controls="submenu-4"><i class="fab fa-fw fa-wpforms"></i>State</a>
+                        <div id="submenu-4" class="collapse submenu">
+                            <ul class="nav flex-column">
+                                <li class="nav-item"><a class="nav-link" href="{% url 'add_state' %}">Add State</a></li>
+                                <li class="nav-item"><a class="nav-link" href="{% url 'manage_state' %}">Manage State</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-toggle="collapse" aria-expanded="false" data-target="#submenu-5" aria-controls="submenu-5"><i class="fas fa-fw fa-table"></i>City</a>
+                        <div id="submenu-5" class="collapse submenu">
+                            <ul class="nav flex-column">
+                                <li class="nav-item"><a class="nav-link" href="{% url 'add_city' %}">Add City</a></li>
+                                <li class="nav-item"><a class="nav-link" href="{% url 'manage_city' %}">Manage City</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'manage_owners' %}"><i class="fas fa-fw fa-file"></i>Owner</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'manage_agents' %}"><i class="fas fa-fw fa-file"></i>Agents</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'manage_users' %}"><i class="fas fa-fw fa-file"></i>Users</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'listed_properties' %}"><i class="fas fa-fw fa-file"></i>List of Properties</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-toggle="collapse" aria-expanded="false" data-target="#submenu-212" aria-controls="submenu-2"><i class="fas fa-fw fa-file"></i>Reviews</a>
+                        <div id="submenu-212" class="collapse submenu">
+                            <ul class="nav flex-column">
+                                <li class="nav-item"><a class="nav-link" href="{% url 'manage_reviews' status_type='new' %}">New</a></li>
+                                <li class="nav-item"><a class="nav-link" href="{% url 'manage_reviews' status_type='approved' %}">Approved</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-divider">Features</li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-toggle="collapse" aria-expanded="false" data-target="#submenu-6" aria-controls="submenu-6"><i class="fas fa-fw fa-file"></i> Pages</a>
+                        <div id="submenu-6" class="collapse submenu">
+                            <ul class="nav flex-column">
+                                <li class="nav-item"><a class="nav-link" href="{% url 'page_management' page_type='aboutus' %}">About Us</a></li>
+                                <li class="nav-item"><a class="nav-link" href="{% url 'page_management' page_type='contactus' %}">Contact Us</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-toggle="collapse" aria-expanded="false" data-target="#submenu-reports" aria-controls="submenu-reports"><i class="fas fa-fw fa-file"></i> Reports</a>
+                        <div id="submenu-reports" class="collapse submenu">
+                            <ul class="nav flex-column">
+                                <li class="nav-item"><a class="nav-link" href="{% url 'reports' %}">B/W Dates Report</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'admin_search_property' %}"><i class="fa fa-fw fa-search"></i>Search Property</a></li>
+                </ul>
+            </div>
+        </nav>
+    </div>
+</div>

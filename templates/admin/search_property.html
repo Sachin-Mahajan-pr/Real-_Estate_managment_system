@@ -1,0 +1,81 @@
+{% extends 'admin/base.html' %}
+{% load static %}
+
+{% block title %}REMS || Search Properties{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+        <div class="page-header">
+            <h2 class="pageheader-title">Search Properties</h2>
+            <div class="page-breadcrumb">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'admin_dashboard' %}" class="breadcrumb-link">Dashboard</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Search Properties</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+        <div class="card">
+            <h5 class="card-header">Search Properties</h5>
+            <div class="card-body">
+                <form method="get" action="{% url 'admin_search_property' %}">
+                    <div class="form-group row">
+                        <label class="col-12 col-sm-3 col-form-label text-sm-right">Search by Property ID/Name:</label>
+                        <div class="col-12 col-sm-8 col-lg-6">
+                            <input type="text" name="searchdata" id="searchdata" class="form-control" value="{{ query }}" required="true">
+                        </div>
+                    </div>
+                    <div class="form-group row text-right">
+                        <div class="col col-sm-10 col-lg-9 offset-sm-1 offset-lg-0">
+                            <p style="text-align: center;"> <button type="submit" class="btn btn-primary">Search</button></p>
+                        </div>
+                    </div>
+                </form>
+
+                {% if query %}
+                <div class="mt-4">
+                    <h4 align="center">Result against "{{ query }}" keyword</h4>
+                    <div class="table-responsive">
+                        <table class="table table-striped table-bordered first">
+                            <thead>
+                                <tr>
+                                    <th>S.NO</th>
+                                    <th>Property ID</th>
+                                    <th>Property Title</th>
+                                    <th>Owner Name</th>
+                                    <th>Listing Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for property in properties %}
+                                <tr>
+                                    <td>{{ forloop.counter }}</td>
+                                    <td>{{ property.property_id }}</td>
+                                    <td>{{ property.property_title|truncatechars:50 }}</td>
+                                    <td>{{ property.user.full_name }}</td>
+                                    <td>{{ property.listing_date }}</td>
+                                    <td><a href="{% url 'admin_property_detail' property.id %}" class="btn btn-primary btn-sm">View</a></td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="6" class="text-center">No record found against this search</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends 'admin/base.html' %}
+{% load static %}
+
+{% block title %}REMS || View User Details{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+        <div class="page-header">
+            <h2 class="pageheader-title">View Details</h2>
+            <div class="page-breadcrumb">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'admin_dashboard' %}" class="breadcrumb-link">Dashboard</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">View Details</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+        <div class="card">
+            <h5 class="card-header">View Details</h5>
+            <div class="card-body">
+                <table class="table table-striped table-bordered first">
+                    <tr>
+                        <th width="200">Full Name</th>
+                        <td>{{ user.full_name }}</td>
+                    </tr>
+                    <tr>
+                        <th>Mobile Number</th>
+                        <td>{{ user.mobile_number }}</td>
+                    </tr>
+                    <tr>
+                        <th>Email</th>
+                        <td>{{ user.email }}</td>
+                    </tr>
+                    <tr>
+                        <th>About Me</th>
+                        <td>{{ user.about_me|default:"N/A" }}</td>
+                    </tr>
+                    <tr>
+                        <th>User Type</th>
+                        <td>
+                            {% if user.user_type == 1 %}Broker
+                            {% elif user.user_type == 2 %}Owner
+                            {% elif user.user_type == 3 %}User
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Registration Date</th>
+                        <td>{{ user.posting_date }}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
